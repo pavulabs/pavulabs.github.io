@@ -16,11 +16,11 @@ Pavu for macOS is in public beta.
 
 ### Current download and verified limits
 
-- **Pavu 0.2.0** for macOS, build **88**.
+- **Pavu 0.2.1** for macOS, build **92**.
 - Package: signed, Apple-notarized universal DMG; the main App, network extension, and inventory helper contain **arm64 and x86_64** slices.
 - Minimum OS for this package: **macOS 14**. macOS 13 compatibility is a target, not a supported configuration of this download.
-- The 0.2.0 download was checked for integrity, signatures, notarization and both CPU architectures. Live file collection, permission recovery and blocking still need end-to-end checks on an installed build.
-- Testing on Intel hardware remains pending. A November 1 upgrade test of 0.1.57-preview on macOS 27.0.1 reported a connection failure with the collection extension. Its status on 0.2.0 is unconfirmed.
+- The 0.2.1 download was checked for integrity, signatures, notarization and both CPU architectures. Live file collection, permission recovery and blocking still need end-to-end checks on an installed build.
+- Testing on Intel hardware remains pending. A November 1 upgrade test of 0.1.57-preview on macOS 27.0.1 reported a connection failure with the collection extension. Its status on 0.2.1 is unconfirmed.
 
 The implemented product model, subject to available collection capabilities, includes:
 
@@ -28,6 +28,7 @@ The implemented product model, subject to available collection capabilities, inc
 - Local IP-location lookup for country, city, network provider, and ASN when available.
 - Host inventory such as launch items, listening ports, installed applications, system extensions, and security-setting state. Coverage depends on OS access and helper availability.
 - Local rules and evidence-based findings, plus macOS notifications. Examples include unusual ports, large transfers, repeated connections, unsigned programs online, or suspicious system changes. A finding needs investigation; it does not prove malicious intent or that file contents were uploaded.
+- In 0.2.1, limit a block to one exact domain or IP address, port and protocol. Choose five minutes, one hour or until you remove it in **My decisions**. A block does not guarantee that an existing transfer will stop.
 - User-controlled blocking of a program's **new** connections and optional per-rule automatic blocking, off by default. Programs supplied with macOS are excluded, and decisions can be undone. This describes the implementation, not a successful blocking acceptance result for the current download.
 - **File activity** optionally correlates file events and network connections by process and time. This proximity cannot prove that the app sent a particular file.
 - **I approve this behavior** silences one rule. **I trust the app** silences all rule alerts for that executable, including high-risk alerts. Pavu stores a local SHA-256 fingerprint and checks the file again on refresh. A changed or unverifiable executable loses trust and matching behavior approvals. Revoke decisions under **My decisions**. Existing network blocks remain in effect.
@@ -43,7 +44,7 @@ Missing permissions, unavailable collectors, and skipped rules must remain visib
 ### Install or evaluate
 
 1. Read the [current download notes](https://pavu.org/#download), including the known limitation above.
-2. Download the [universal DMG](https://pavu.org/downloads/Pavu-0.2.0-universal.dmg) and compare it with the [SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.0-universal.dmg.sha256).
+2. Download the [universal DMG](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg) and compare it with the [SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg.sha256).
 3. Drag `Pavu.app` to Applications and open it there. Follow macOS prompts for its network extension and content filter when needed.
 4. Check that Pavu reports **Collection running** before interpreting network records.
 5. To see file events, start network monitoring and turn on **File activity → Collect file metadata**. If requested, open **System Settings → Privacy & Security → Full Disk Access** and allow **Pavu Network Filter**. Return to Pavu to retry and check the collection status.
@@ -67,11 +68,11 @@ Pavu 的 macOS 版目前处于公测阶段。
 
 ### 当前下载及验证边界
 
-- macOS 版 **Pavu 0.2.0**，构建号 **88**。
+- macOS 版 **Pavu 0.2.1**，构建号 **92**。
 - 安装包：已签名并通过 Apple 公证的通用 DMG；主 App、网络扩展和主机清单辅助服务均包含 **arm64 与 x86_64** 架构。
 - 此安装包的最低系统为 **macOS 14**。兼容 macOS 13 是目标，不代表当前下载已支持。
-- 已核对 0.2.0 下载包的完整性、签名、公证和两种处理器架构。实际文件采集、权限恢复和联网阻断仍需安装后做端到端验证。
-- Intel 真机验收待完成。11 月 1 日在 macOS 27.0.1 上升级到 0.1.57-preview 时曾遇到采集扩展连接失败，尚未确认 0.2.0 是否仍存在这一问题。
+- 已核对 0.2.1 下载包的完整性、签名、公证和两种处理器架构。实际文件采集、权限恢复和联网阻断仍需安装后做端到端验证。
+- Intel 真机验收待完成。11 月 1 日在 macOS 27.0.1 上升级到 0.1.57-preview 时曾遇到采集扩展连接失败，尚未确认 0.2.1 是否仍存在这一问题。
 
 在对应采集能力可用时，产品已实现的功能包括：
 
@@ -79,6 +80,7 @@ Pavu 的 macOS 版目前处于公测阶段。
 - 使用本地 IP 位置数据库查询可用的国家、城市、网络运营商和 ASN 信息。
 - 查看自启动项、监听端口、已安装应用、系统扩展和安全设置等主机清单；覆盖范围取决于系统权限及辅助服务是否可用。
 - 本地规则、带证据的风险发现和 macOS 通知，例如非常用端口、大量传输、周期性连接、未签名程序联网或可疑系统变化。发现表示需要核实，不证明恶意意图，也不证明文件正文已上传。
+- 0.2.1 支持按确切域名或 IP 地址、端口和协议限制阻断范围。可选择 5 分钟、1 小时，或持续到你在“我的决定”中手动解除。无法保证正在进行的传输会中断。
 - 用户禁止某个程序新建连接，或为单条规则开启默认关闭的自动阻断；macOS 自带程序不在阻断范围内，决定可以撤销。这是实现范围，不代表当前下载的阻断验收已经通过。
 - 可选的“文件活动”按进程和时间关联文件事件与网络连接。两者时间相近不能证明应用发送了特定文件。
 - “我认可此行为”只关闭一条规则的提醒。“我信任此应用”关闭该可执行文件的全部规则提醒，包括高风险提醒。Pavu 在本机保存 SHA-256 指纹，每次刷新时复核。文件变化或无法核验时，Pavu 会撤销应用信任和同一身份的行为认可。也可在“我的决定”中手动撤销。已有联网阻断保持不变。
@@ -94,7 +96,7 @@ Pavu 不采集网络通信正文，不解密 TLS，也不收集文档内容、�
 ### 安装与试用
 
 1. 阅读[当前下载说明](https://pavu.org/#download)及上方已知限制。
-2. 下载[通用 DMG](https://pavu.org/downloads/Pavu-0.2.0-universal.dmg)，并对照 [SHA-256 校验值](https://pavu.org/downloads/Pavu-0.2.0-universal.dmg.sha256)。
+2. 下载[通用 DMG](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg)，并对照 [SHA-256 校验值](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg.sha256)。
 3. 将 `Pavu.app` 拖到“应用程序”文件夹，在那里打开；需要时按 macOS 提示批准网络扩展和内容过滤器。
 4. 确认界面显示“真实采集运行中”后，再查看实时连接记录。
 5. 如需查看文件事件，请先启动网络采集，再到“文件活动”开启“采集文件元数据”。若提示缺少权限，在“系统设置 → 隐私与安全性 → 完全磁盘访问权限”中打开 **Pavu Network Filter**。返回 Pavu 后会自动重试，请核对采集状态。

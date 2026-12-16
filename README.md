@@ -23,6 +23,8 @@ The site is published with a custom GitHub Actions workflow. GitHub Pages stores
 
 Larger visual changes are published first at `https://pavu.org/beta/` for review. The `beta/` directory holds its own `index.html`, `styles.css`, and `app.js` and reuses the root `assets/` through relative `../` paths. The preview is marked `noindex`, keeps the root canonical URL, and is not listed in the sitemap. After the preview is approved, copy its page, styles, and script to the root (restoring root-relative asset and download paths and removing the `noindex` tag) in a separate pull request. Check other pages that share the root stylesheet when promoting a redesign.
 
+The current visual baseline uses a white canvas, centered hero, black pill actions and soft-color product/privacy panels, following the OpenAI-inspired beta redesign. Keep the security-finding illustration clearly labeled and preserve bilingual content, keyboard navigation and the existing download/resource links when extending it.
+
 ## Search discovery
 
 `llms.txt` is the public discovery index for language-model tools. It links to `index.html.md`, a plain-Markdown English/Chinese App guide, current downloads/checksum, and public license/product pages. The homepage advertises both files with `rel="describedby"` and `rel="alternate"`; the license page also points to the discovery index. Both text files ship through the existing Pages deployment. They provide readable context for tools that consult them, without guaranteeing indexing, model training, or inclusion in model answers.

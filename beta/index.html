@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#302347" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="robots" content="noindex" />
     <meta
       name="description"
@@ -11,10 +11,12 @@
     />
     <title>Pavu — Local-first application security</title>
     <link rel="canonical" href="https://pavu.org/" />
+    <link rel="describedby" type="text/plain" href="../llms.txt" />
+    <link rel="alternate" type="text/markdown" href="../index.html.md" />
     <meta property="og:url" content="https://pavu.org/" />
     <link rel="icon" type="image/png" href="../assets/pavu-brush-favicon.png" />
-    <link rel="stylesheet" href="styles.css?v=20261101" />
-    <script defer src="app.js?v=20261101.1"></script>
+    <link rel="stylesheet" href="styles.css?v=20261216" />
+    <script defer src="app.js?v=20261216"></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -33,7 +35,7 @@
       <div class="header-actions">
         <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
         <button class="language-button" type="button" aria-label="Switch language">中文</button>
-        <a class="button button-small" href="https://github.com/pavulabs" rel="noreferrer">GitHub</a>
+        <a class="button button-small" href="#download" data-en="Get Pavu" data-zh="获取 Pavu">Get Pavu</a>
       </div>
     </header>
 
@@ -41,10 +43,9 @@
       <section class="hero" id="top">
         <div class="hero-copy">
           <div class="eyebrow">
-            <span class="pulse" aria-hidden="true"></span>
             <span data-en="macOS early preview" data-zh="macOS 早期预览版">macOS early preview</span>
           </div>
-          <h1><span data-en="Your apps." data-zh="你的应用，">Your apps.</span><span data-en="Your call." data-zh="你说了算。">Your call.</span></h1>
+          <h1><span data-en="Your apps." data-zh="你的应用，">Your apps.</span> <span data-en="Your call." data-zh="你说了算。">Your call.</span></h1>
           <p class="hero-lede" data-en="Pavu watches what the apps on your Mac do online and what changes on your system, alerts you when something looks risky, and lets you block a program's new connections. Everything is analyzed on your Mac." data-zh="Pavu 监测 Mac 上各个应用的联网活动和系统变化，发现风险时提醒你，并可以阻断某个程序的新连接。所有分析都在你的 Mac 本机完成。">
             Pavu watches what the apps on your Mac do online and what changes on your system, alerts you when something looks risky, and lets you block a program's new connections. Everything is analyzed on your Mac.
           </p>
@@ -59,8 +60,15 @@
           </ul>
         </div>
 
+      </section>
+
+      <section class="spotlight-grid" aria-label="Explore Pavu">
+        <article class="spotlight spotlight-product">
+          <div class="spotlight-copy">
+            <p class="spotlight-label" data-en="Pavu for macOS" data-zh="macOS 上的 Pavu">Pavu for macOS</p>
+            <h2 data-en="More clarity. More control." data-zh="看得更清楚，决定更从容。">More clarity. More control.</h2>
+          </div>
         <div class="hero-visual">
-        <svg class="hero-network" viewBox="0 0 620 620" aria-hidden="true"><g fill="none" stroke="currentColor"><circle cx="310" cy="310" r="285"/><circle cx="310" cy="310" r="235"/><path d="M25 310H595M310 25V595M108 108L512 512M108 512L512 108"/><path d="M310 25 512 108 595 310 512 512 310 595 108 512 25 310 108 108Z"/></g><g fill="currentColor"><circle cx="108" cy="108" r="4"/><circle cx="595" cy="310" r="4"/><circle cx="310" cy="595" r="4"/></g></svg>
         <div class="signal-console" role="group" aria-label="Illustrative Pavu security finding">
           <div class="console-window-bar" aria-hidden="true"><span class="window-dots"><i></i><i></i><i></i></span><span>Pavu · Activity</span><span class="local-badge">LOCAL</span></div>
           <div class="console-topbar">
@@ -97,11 +105,25 @@
           <p class="console-note" data-en="Illustration only. From here you can block this program’s new connections, or mark the behavior as expected; both can be undone." data-zh="仅为示意。你可以在这里禁止该程序新建连接，或认可这是预期行为；两者都可以撤销。">Illustration only. From here you can block this program’s new connections, or mark the behavior as expected; both can be undone.</p>
         </div>
         </div>
+          <a class="spotlight-link" href="#product" data-en="Explore Pavu" data-zh="了解 Pavu">Explore Pavu</a>
+        </article>
+        <article class="spotlight spotlight-private">
+          <div class="spotlight-copy">
+            <p class="spotlight-label" data-en="Private by design" data-zh="从设计出发，尊重隐私">Private by design</p>
+            <h2><span data-en="Your data." data-zh="你的数据，">Your data.</span><span data-en="On your Mac." data-zh="留在你的 Mac。">On your Mac.</span></h2>
+            <p data-en="Understand behavior without reading the contents of your communications." data-zh="了解应用行为，不读取通信正文。">Understand behavior without reading the contents of your communications.</p>
+          </div>
+          <div class="privacy-art" aria-hidden="true">
+            <div class="privacy-ring ring-outer"></div><div class="privacy-ring ring-middle"></div>
+            <div class="privacy-lock"><svg viewBox="0 0 96 96" fill="none"><rect x="23" y="41" width="50" height="37" rx="9"/><path d="M33 41V30a15 15 0 0 1 30 0v11M48 55v10"/></svg></div>
+            <span class="privacy-art-label">Pavu · Local-first</span>
+          </div>
+          <a class="spotlight-link" href="#privacy" data-en="Our approach to privacy" data-zh="我们的隐私原则">Our approach to privacy</a>
+        </article>
       </section>
 
       <section class="section product-section" id="product">
         <div class="section-heading">
-          <span class="section-index">01</span>
           <div>
             <p class="section-label" data-en="PRODUCT" data-zh="产品">PRODUCT</p>
             <h2 data-en="See it, know it, decide" data-zh="看得见，知道风险，自己决定">See it, know it, decide</h2>
@@ -148,7 +170,6 @@
 
       <section class="privacy-section" id="privacy"><div class="section">
         <div class="section-heading compact">
-          <span class="section-index">02</span>
           <div>
             <p class="section-label" data-en="PRIVACY" data-zh="隐私">PRIVACY</p>
             <h2 data-en="Understand behavior without reading content" data-zh="了解行为，不读取内容">Understand behavior without reading content</h2>
@@ -181,7 +202,6 @@
 
       <section class="section open-source-section" id="download">
         <div class="section-heading compact">
-          <span class="section-index">03</span>
           <div>
             <p class="section-label" data-en="DOWNLOAD" data-zh="下载">DOWNLOAD</p>
             <h2 data-en="Where Pavu stands today" data-zh="Pavu 目前进展到哪一步">Where Pavu stands today</h2>
@@ -223,13 +243,11 @@
 
         <a class="open-source-link" href="https://github.com/pavulabs" rel="noreferrer">
           <span data-en="Follow Pavu Labs on GitHub" data-zh="在 GitHub 关注 Pavu Labs">Follow Pavu Labs on GitHub</span>
-          <span aria-hidden="true">↗</span>
         </a>
       </section>
 
       <section class="about-section" id="about" aria-labelledby="about-heading">
         <div class="section-heading compact">
-          <span class="section-index">04</span>
           <div>
             <p class="section-label" data-en="ABOUT US" data-zh="关于我们">ABOUT US</p>
             <h2 id="about-heading" data-en="Get in touch with Pavu Labs" data-zh="联系 Pavu Labs">Get in touch with Pavu Labs</h2>
@@ -250,6 +268,11 @@
         <span>Pavu Labs</span>
       </div>
       <p data-en="See more. Share less" data-zh="看得更多，分享更少">See more. Share less</p>
+      <nav class="footer-links" aria-label="Resources">
+        <a href="../product-license.html" data-en="Licenses" data-zh="许可证">Licenses</a>
+        <a href="../index.html.md" data-en="App guide" data-zh="App 指南">App guide</a>
+        <a href="../llms.txt">llms.txt</a>
+      </nav>
       <p>© <span id="year"></span> Pavu Labs</p>
     </footer>
     <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b8c1b10167344fe386ae38bac13c71c2"}'></script><!-- End Cloudflare Web Analytics -->

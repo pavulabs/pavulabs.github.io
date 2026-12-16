@@ -4,9 +4,9 @@
 
 Official website: https://pavu.org/. Reviewed 2026-12-16.
 
-The current download is Pavu 0.2.1 (build 92), a signed and Apple-notarized universal DMG for macOS 14 or later. It includes arm64 and x86_64 components. Testing on Intel hardware and end-to-end collection checks are pending.
+The current download is Pavu 0.2.1 (build 93), a signed and Apple-notarized universal DMG for macOS 14 or later. It includes arm64 and x86_64 components. Testing on Intel hardware and end-to-end collection checks are pending.
 
-当前下载为 Pavu 0.2.1（构建号 92），通用 DMG 已签名并通过 Apple 公证。适用于 macOS 14 或更高版本，支持 Apple 芯片和 Intel 架构。Intel 真机和完整采集流程尚待验收。
+当前下载为 Pavu 0.2.1（构建号 93），通用 DMG 已签名并通过 Apple 公证。适用于 macOS 14 或更高版本，支持 Apple 芯片和 Intel 架构。Intel 真机和完整采集流程尚待验收。
 
 Pavu monitors network metadata. Optional file activity monitoring uses Apple Endpoint Security and requires Full Disk Access for Pavu Network Filter. File events near network connections cannot prove an upload. App trust is bound to an executable fingerprint and is revoked on a failed check. Missing observations do not establish safety. Linux, Windows and Android have no supported app download on this site.
 
@@ -22,8 +22,8 @@ Pavu 监测联网元数据。文件采集默认关闭，使用 Apple Endpoint Se
 ## Download and integrity
 
 - [Download and installation page](https://pavu.org/#download): Current beta status, requirements, installation, and upgrade notes.
-- [macOS 0.2.1 universal DMG](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg): Installer for Apple silicon and Intel Macs.
-- [DMG SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg.sha256): Integrity checksum for this exact public installer.
+- [macOS 0.2.1 universal DMG](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg): Installer for Apple silicon and Intel Macs.
+- [DMG SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg.sha256): Integrity checksum for this exact public installer.
 
 ## Optional
 

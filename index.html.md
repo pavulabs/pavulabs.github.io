@@ -16,7 +16,7 @@ Pavu for macOS is in public beta.
 
 ### Current download and verified limits
 
-- **Pavu 0.2.1** for macOS, build **92**.
+- **Pavu 0.2.1** for macOS, build **93**. The sidebar now uses the same brush P as the app icon.
 - Package: signed, Apple-notarized universal DMG; the main App, network extension, and inventory helper contain **arm64 and x86_64** slices.
 - Minimum OS for this package: **macOS 14**. macOS 13 compatibility is a target, not a supported configuration of this download.
 - The 0.2.1 download was checked for integrity, signatures, notarization and both CPU architectures. Live file collection, permission recovery and blocking still need end-to-end checks on an installed build.
@@ -44,7 +44,7 @@ Missing permissions, unavailable collectors, and skipped rules must remain visib
 ### Install or evaluate
 
 1. Read the [current download notes](https://pavu.org/#download), including the known limitation above.
-2. Download the [universal DMG](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg) and compare it with the [SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg.sha256).
+2. Download the [universal DMG](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg) and compare it with the [SHA-256 checksum](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg.sha256).
 3. Drag `Pavu.app` to Applications and open it there. Follow macOS prompts for its network extension and content filter when needed.
 4. Check that Pavu reports **Collection running** before interpreting network records.
 5. To see file events, start network monitoring and turn on **File activity → Collect file metadata**. If requested, open **System Settings → Privacy & Security → Full Disk Access** and allow **Pavu Network Filter**. Return to Pavu to retry and check the collection status.
@@ -68,7 +68,7 @@ Pavu 的 macOS 版目前处于公测阶段。
 
 ### 当前下载及验证边界
 
-- macOS 版 **Pavu 0.2.1**，构建号 **92**。
+- macOS 版 **Pavu 0.2.1**，构建号 **93**。侧边栏现已使用与应用图标一致的毛笔 P。
 - 安装包：已签名并通过 Apple 公证的通用 DMG；主 App、网络扩展和主机清单辅助服务均包含 **arm64 与 x86_64** 架构。
 - 此安装包的最低系统为 **macOS 14**。兼容 macOS 13 是目标，不代表当前下载已支持。
 - 已核对 0.2.1 下载包的完整性、签名、公证和两种处理器架构。实际文件采集、权限恢复和联网阻断仍需安装后做端到端验证。
@@ -96,7 +96,7 @@ Pavu 不采集网络通信正文，不解密 TLS，也不收集文档内容、�
 ### 安装与试用
 
 1. 阅读[当前下载说明](https://pavu.org/#download)及上方已知限制。
-2. 下载[通用 DMG](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg)，并对照 [SHA-256 校验值](https://pavu.org/downloads/Pavu-0.2.1-universal.dmg.sha256)。
+2. 下载[通用 DMG](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg)，并对照 [SHA-256 校验值](https://pavu.org/downloads/Pavu-0.2.1-93-universal.dmg.sha256)。
 3. 将 `Pavu.app` 拖到“应用程序”文件夹，在那里打开；需要时按 macOS 提示批准网络扩展和内容过滤器。
 4. 确认界面显示“真实采集运行中”后，再查看实时连接记录。
 5. 如需查看文件事件，请先启动网络采集，再到“文件活动”开启“采集文件元数据”。若提示缺少权限，在“系统设置 → 隐私与安全性 → 完全磁盘访问权限”中打开 **Pavu Network Filter**。返回 Pavu 后会自动重试，请核对采集状态。

@@ -143,7 +143,9 @@ h2 { font-size: clamp(34px, 3.6vw, 49px); letter-spacing: -1.7px; }
 .contact-card { padding-left: 36px; border-left: 1px solid #d9d9d9; }
 .contact-card h3 { font-size: 23px; margin-bottom: 12px; }
 .contact-card p { color: var(--muted); font-size: 16px; }
-.contact-address { display: inline-block; border-bottom: 1px solid currentColor; font-size: 16px; margin-top: 18px; overflow-wrap: anywhere; }
+.contact-address { display: inline-flex; align-items: center; gap: 9px; max-width: 100%; border-bottom: 1px solid currentColor; font-size: 16px; margin-top: 18px; overflow-wrap: anywhere; }
+.contact-address img { width: 24px; height: 24px; flex-shrink: 0; }
+.contact-address span { min-width: 0; }
 footer { max-width: calc(var(--page) + 64px); display: flex; align-items: center; flex-wrap: wrap; gap: 24px; margin: 0 auto; padding: 50px 32px 38px; }
 .footer-brand { font-size: 21px; }
 .footer-brand img { width: 30px; height: 30px; }

@@ -42,3 +42,7 @@ The Ark-based ReviewBot is shared in design with the [Pavu product repository](h
 To enable it, add an **Agent Plan** API key as the repository Actions secret `ARK_API_KEY` in [Actions secrets](https://github.com/pavulabs/pavulabs.github.io/settings/secrets/actions). Optionally set repository variable `ARK_REVIEW_MODEL`; the default is `kimi-k3`. A normal pay-as-you-go Ark key is not interchangeable with the Agent Plan key. Without the secret, the automatic workflow exits with a notice and sends no code to Ark.
 
 When enabled, the workflows send the trusted review prompts, base `AGENTS.md`, PR commit IDs and diff to the Volcengine Ark Agent Plan Responses API. Explicit commands also send the command text and comment context, and `recheck` may send prior ReviewBot output. The workflows do not receive site visitor data. Review output is stored in GitHub PR reviews or comments; Ark retention follows the account's data controls and terms. Remove `ARK_API_KEY` or disable the workflows to stop future requests.
+
+## Third-party brand assets
+
+`assets/google-groups.png` is the Google Groups product icon from [Google’s official asset host](https://www.gstatic.com/images/branding/product/2x/groups_512dp.png). It identifies the community link; Google Groups and its icon are Google trademarks.

@@ -1,6 +1,6 @@
 # Pavu
 
-> Pavu is a local-first application security assistant for individuals. The macOS app is in private beta. Pavu 是面向个人用户的本地优先应用安全助手，macOS 版目前处于内测阶段。
+> Pavu is a local-first application security assistant for individuals. The macOS app is in public beta. Pavu 是面向个人用户的本地优先应用安全助手，macOS 版目前处于公测阶段。
 
 Official website: https://pavu.org/. Reviewed 2026-12-16.
 

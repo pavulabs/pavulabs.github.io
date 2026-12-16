@@ -5,7 +5,7 @@ This repository publishes the public Pavu Labs site at <https://pavu.org/> throu
 ## Content boundaries
 
 - Keep English and Chinese page content aligned.
-- Describe macOS as a prototype or private beta, Linux as a collector prototype, and Windows/Android as planned until the product repository documents a different verified state. Compilation or a skeleton is not a supported release.
+- Describe macOS as a public beta, Linux as a collector prototype, and Windows/Android as planned until the product repository documents a different verified state. Compilation or a skeleton is not a supported release.
 - File access near network activity establishes process and time proximity only; it does not prove that file contents were uploaded.
 - Do not claim that missing collection capability means zero activity or safety.
 - Do not claim payload capture, TLS interception, or cloud analysis as current features.

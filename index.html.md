@@ -12,7 +12,7 @@ Discovery index: [llms.txt](https://pavu.org/llms.txt)
 
 Pavu is a desktop application security assistant for individuals, including people who use applications and AI coding agents with broad local permissions. It aims to make application network behavior and system changes visible, explain findings with evidence, and let the user decide what to do. The macOS application has a SwiftUI interface, a Network Content Filter system extension, an inventory helper, and a local Rust core for rules and storage.
 
-Pavu for macOS is in private beta.
+Pavu for macOS is in public beta.
 
 ### Current download and verified limits
 
@@ -63,7 +63,7 @@ For upgrades from 0.1.17-preview or earlier, follow the homepage's migration not
 
 Pavu 是 Pavu Labs 开发的、面向个人用户的桌面应用安全助手，也面向使用高权限应用和 AI 编程 Agent 的用户。它希望让应用的联网行为和系统变化可见，用证据解释风险发现，并由用户决定如何处理。macOS App 包含 SwiftUI 界面、Network Content Filter 系统扩展、主机清单辅助服务，以及负责规则和存储的本地 Rust Core。
 
-Pavu 的 macOS 版目前处于内测阶段。
+Pavu 的 macOS 版目前处于公测阶段。
 
 ### 当前下载及验证边界
 

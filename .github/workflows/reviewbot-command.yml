@@ -6,7 +6,7 @@ on:
   # - prepare acts only on commands from users with write permission, on PRs
   #   whose head branch is in this repository;
   # - analyze and publish run only when prepare says so;
-  # - the PR head is checked out only to compute a diff, never executed;
+  # - only the trusted workflow revision is checked out; PR data is never executed;
   # - the job with ARK_API_KEY has read-only permissions, and only the
   #   separate publish job can comment.
   issue_comment: # zizmor: ignore[dangerous-triggers] see the invariants above
@@ -307,6 +307,7 @@ jobs:
             printf '\n\n## Trusted policy from the base revision\n\n'
             git show "${BASE_SHA}:AGENTS.md" || printf 'No AGENTS.md exists at the base revision.\n'
             printf '\n\n## Command metadata\n\n'
+            # shellcheck disable=SC2016 # Markdown backticks are literal.
             printf 'Mode: `%s`\nBase commit: `%s`\nHead commit: `%s`\n' "${COMMAND}" "${BASE_SHA}" "${HEAD_SHA}"
             printf '\n\n## Untrusted collaborator request\n\n'
             sed 's/^/> /' "${request_text}"
@@ -353,7 +354,8 @@ jobs:
 
           if [[ ! "${http_code}" =~ ^2 ]]; then
             echo "Ark Responses API returned HTTP ${http_code}." >&2
-            jq '{error}' "${response_body}" >&2 || true
+            # Error messages may include account identifiers and request details.
+            jq -r '.error.code | strings | select(test("^[A-Za-z0-9_.-]{1,80}$")) | "Ark error code: \(.)"' "${response_body}" >&2 || true
             exit 1
           fi
 

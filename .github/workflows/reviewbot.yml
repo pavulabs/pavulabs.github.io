@@ -1,33 +1,34 @@
 name: ReviewBot
 
 on:
-  # The dangerous-triggers ignore below holds only while these invariants do;
-  # re-review it whenever a job condition or step changes:
-  # - the analysis job runs only for non-draft PRs from this repository's own
-  #   branches (fork PRs are skipped);
-  # - the PR head is checked out only to compute a diff, never executed;
-  # - the job with ARK_API_KEY has read-only permissions, and only the
-  #   separate publish job can write the review.
-  pull_request_target: # zizmor: ignore[dangerous-triggers] see the invariants above
-    types: [opened, synchronize, reopened, ready_for_review]
+  # Use only the default branch workflow and checkout. No CI artifacts,
+  # caches or PR code are executed in the privileged workflow.
+  workflow_run: # zizmor: ignore[dangerous-triggers] only trusted code, read-only analysis
+    workflows: ["Site CI"]
+    types: [completed]
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
-  group: reviewbot-${{ github.event.pull_request.number }}-${{ github.event.pull_request.head.sha }}
+  group: reviewbot-${{ github.event.workflow_run.head_sha }}
   cancel-in-progress: false
 
 jobs:
   review:
     name: Analyze pull request
-    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/site-ci.yml' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.conclusion != 'cancelled'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: read
     outputs:
+      pull_number: ${{ steps.existing_review.outputs.pull_number }}
+      base_sha: ${{ steps.existing_review.outputs.base_sha }}
       final_message: ${{ steps.review.outputs.final_message }}
       model_id_b64: ${{ steps.review.outputs.model_id_b64 }}
     steps:
@@ -46,21 +47,41 @@ jobs:
         if: steps.configuration.outputs.enabled != 'true'
         run: echo "::notice::ReviewBot is disabled until the ARK_API_KEY repository secret is configured."
 
-      - name: Check for an existing review of this commit
+      - name: Resolve the open PR and check for an existing review
         id: existing_review
         if: steps.configuration.outputs.enabled == 'true'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          REVIEWED_COMMIT: ${{ github.event.pull_request.head.sha }}
+          REVIEWED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         with:
           github-token: ${{ github.token }}
           script: |
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
             const commit = process.env.REVIEWED_COMMIT;
+            // pull_requests can be empty. Resolve the live PR using GitHub
+            // metadata, never identifiers or files supplied by a CI artifact.
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", head: owner + ":" + run.head_branch, per_page: 100,
+            });
+            const matches = pulls.filter(pr =>
+              pr.state === "open" && pr.draft === false &&
+              pr.head.repo?.id === context.payload.repository.id &&
+              pr.head.ref === run.head_branch && pr.head.sha === commit &&
+              (!run.pull_requests?.length || run.pull_requests.some(item => item.number === pr.number))
+            );
+            if (matches.length !== 1) {
+              core.notice("No unique, current, non-draft PR for this same-repository commit.");
+              return;
+            }
+            const [pull] = matches;
+            core.setOutput("pull_number", pull.number);
+            core.setOutput("base_sha", pull.base.sha);
             const marker = `<!-- pavu-reviewbot:${commit} -->`;
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: pull.number,
               per_page: 100,
             });
             const exists = reviews.some(
@@ -74,11 +95,10 @@ jobs:
               core.notice(`ReviewBot already reviewed ${commit}; skipping Ark analysis.`);
             }
 
-      - name: Check out pull request head for static diff
+      - name: Check out the trusted workflow revision with history for static diff
         if: steps.configuration.outputs.enabled == 'true' && steps.existing_review.outputs.should_review == 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
@@ -89,8 +109,9 @@ jobs:
         env:
           ARK_API_KEY: ${{ secrets.ARK_API_KEY }}
           ARK_MODEL: ${{ vars.ARK_REVIEW_MODEL || 'kimi-k3' }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ steps.existing_review.outputs.base_sha }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          TRUSTED_SHA: ${{ github.workflow_sha }}
         run: |
           set -euo pipefail
 
@@ -99,14 +120,15 @@ jobs:
           response_body="${RUNNER_TEMP}/reviewbot-response.json"
 
           {
-            git show "${BASE_SHA}:.github/codex/prompts/reviewbot.md"
+            git show "${TRUSTED_SHA}:.github/codex/prompts/reviewbot.md"
             printf '\n\n## Trusted policy from the base revision\n\n'
-            git show "${BASE_SHA}:AGENTS.md" || printf 'No AGENTS.md exists at the base revision.\n'
+            git show "${TRUSTED_SHA}:AGENTS.md" || printf 'No AGENTS.md exists at the base revision.\n'
             printf '\n\n## Pull request metadata\n\n'
+            # shellcheck disable=SC2016 # Markdown backticks are literal.
             printf 'Base commit: `%s`\nHead commit: `%s`\n\n' "${BASE_SHA}" "${HEAD_SHA}"
-            git diff --stat "${BASE_SHA}" "${HEAD_SHA}"
+            git diff --no-ext-diff --no-textconv --stat "${BASE_SHA}...${HEAD_SHA}"
             printf '\n\n## Unified diff\n\n```diff\n'
-            git diff --no-ext-diff --find-renames --find-copies --unified=80 "${BASE_SHA}" "${HEAD_SHA}"
+            git diff --no-ext-diff --no-textconv --find-renames --find-copies --unified=80 "${BASE_SHA}...${HEAD_SHA}"
             printf '\n```\n'
           } > "${review_input}"
 
@@ -139,7 +161,8 @@ jobs:
 
           if [[ ! "${http_code}" =~ ^2 ]]; then
             echo "Ark Responses API returned HTTP ${http_code}." >&2
-            jq '{error}' "${response_body}" >&2 || true
+            # Error messages may include account identifiers and request details.
+            jq -r '.error.code | strings | select(test("^[A-Za-z0-9_.-]{1,80}$")) | "Ark error code: \(.)"' "${response_body}" >&2 || true
             exit 1
           fi
 
@@ -173,12 +196,24 @@ jobs:
       - name: Create ReviewBot review for commit
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
+          PULL_NUMBER: ${{ needs.review.outputs.pull_number }}
+          BASE_SHA: ${{ needs.review.outputs.base_sha }}
           REVIEWBOT_MESSAGE: ${{ needs.review.outputs.final_message }}
           MODEL_ID_B64: ${{ needs.review.outputs.model_id_b64 }}
-          REVIEWED_COMMIT: ${{ github.event.pull_request.head.sha }}
+          REVIEWED_COMMIT: ${{ github.event.workflow_run.head_sha }}
         with:
           github-token: ${{ github.token }}
           script: |
+            const { data: pull } = await github.rest.pulls.get({
+              ...context.repo, pull_number: Number(process.env.PULL_NUMBER),
+            });
+            if (pull.state !== "open" || pull.draft !== false ||
+                pull.head.repo?.id !== context.payload.repository.id ||
+                pull.head.sha !== process.env.REVIEWED_COMMIT ||
+                pull.base.sha !== process.env.BASE_SHA) {
+              core.notice("The PR changed while the review was running. Skipping stale review.");
+              return;
+            }
             const message = process.env.REVIEWBOT_MESSAGE.trim();
             const modelId = Buffer.from(process.env.MODEL_ID_B64, "base64").toString("utf8");
             const commit = process.env.REVIEWED_COMMIT;
@@ -197,7 +232,7 @@ jobs:
             const reviews = await github.paginate(github.rest.pulls.listReviews, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: pull.number,
               per_page: 100,
             });
             const existing = reviews.find(
@@ -214,7 +249,7 @@ jobs:
             await github.rest.pulls.createReview({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.issue.number,
+              pull_number: pull.number,
               commit_id: commit,
               body,
               event: "COMMENT",

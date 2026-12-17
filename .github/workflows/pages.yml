@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -21,6 +22,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    env:
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,12 +31,42 @@ jobs:
           persist-credentials: false
       - name: Validate site
         run: node --check app.js && node scripts/validate-site.mjs && node --test scripts/test-app.mjs
+      - name: Test workflow guards
+        run: node --test .github/tests/*.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload site
+        id: upload
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
+          name: ${{ env.PAGES_ARTIFACT }}
           path: .
+      - name: Wait for the uploaded Pages artifact
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact_id }}
+        with:
+          script: |
+            const id = process.env.ARTIFACT_ID;
+            const name = process.env.PAGES_ARTIFACT;
+            if (!id || !name) throw new Error("Missing Pages upload metadata");
+            // Upload can finish before the run's artifact list is populated.
+            for (const seconds of [2, 3, 5, 10, 15, 20]) {
+              await new Promise(resolve => setTimeout(resolve, seconds * 1000));
+              const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+                ...context.repo, run_id: context.runId, name,
+              });
+              const matches = data.artifacts.filter(item => item.name === name);
+              if (matches.length === 0) continue;
+              if (matches.length !== 1 || String(matches[0].id) !== id || matches[0].expired) {
+                throw new Error("Unexpected Pages artifact for this attempt");
+              }
+              core.info("Verified Pages artifact " + id + " for this attempt");
+              return;
+            }
+            throw new Error("Pages upload is still missing from the workflow run after 55 seconds");
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}

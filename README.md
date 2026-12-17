@@ -19,6 +19,8 @@ Product implementation and current platform status live in the [Pavu repository]
 
 The site is published with a custom GitHub Actions workflow. GitHub Pages stores the custom domain in repository settings; a `CNAME` file is not used by this deployment mode.
 
+Pages names uploads by run attempt and checks the uploaded ID against the artifact list before deploying. If the list is still empty after 55 seconds, the job stops. Re-run the deployment after checking GitHub status. The next attempt uses its own artifact name and leaves earlier uploads untouched.
+
 ## Beta preview
 
 Larger visual changes are published first at `https://pavu.org/beta/` for review. The `beta/` directory holds its own `index.html`, `styles.css`, and `app.js` and reuses the root `assets/` through relative `../` paths. The preview is marked `noindex`, keeps the root canonical URL, and is not listed in the sitemap. After the preview is approved, copy its page, styles, and script to the root (restoring root-relative asset and download paths and removing the `noindex` tag) in a separate pull request. Check other pages that share the root stylesheet when promoting a redesign.

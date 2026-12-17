@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'self' wss://bell-world.pavu.org; img-src 'self' data: blob:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="《沉钟纪元》单人策略沙盘。选择阵营，集结统帅，探索大陆，夺回天穹巨钟。进度保存在本机浏览器。">
+<meta name="description" content="《沉钟纪元》多人策略沙盘。选择阵营，建造城市，结盟出征，争夺领土。可选独立的单人远征。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="icon" href="data:,"><title>沉钟纪元 · 万境远征</title>
 <style>
@@ -116,6 +116,44 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.title{font-family:var(--serif);font-weight:900}h2{
 .avenue .plot{width:21.5%;max-width:137px}.plot span{white-space:nowrap}
 @media(max-width:760px){.plot span{font-size:clamp(8px,2.45vw,11px);padding:3px 4px}.avenue .plot{width:22%}}
 #front{width:100%;display:block;border-radius:9px;margin:10px 0;cursor:crosshair;touch-action:manipulation}#notice{color:#f2d491;margin:10px 0}#talk{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;color:#afe2f9}#phrase{min-width:0;flex:1;padding:9px;background:#091528;color:white;border:1px solid #678ca1;border-radius:5px}
+.playModes{display:flex;gap:6px;flex-wrap:wrap}.playModes button{flex:1;padding:10px 7px;white-space:nowrap}
+#shared{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse,#06122400 58%,#09112077)}
+#shared>*{pointer-events:auto;position:absolute;display:none}
+#shared.inWorld>*:not(#kingPop){display:flex}
+#kingTop{left:14px;top:12px;right:14px;justify-content:space-between;align-items:flex-start;gap:8px}
+#kingTop button:first-child{padding:6px 13px;max-width:250px;text-align:left}
+#kingTop button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#kingTop button:last-child{font-size:22px}
+.kingWealth{padding:10px 18px;gap:clamp(8px,2.5vw,38px);display:flex;text-align:center;font-weight:bold;color:#ffe6a7}
+#shared small{display:block;font-weight:400}
+#kingLeft,#kingOrders{top:99px;flex-direction:column;gap:7px;max-width:29%}
+#kingLeft{left:14px}#kingOrders{right:14px}
+#kingLeft button,#kingOrders button{padding:9px 14px;text-align:left;font-size:13px;white-space:normal}
+#kingNav{bottom:14px;left:14px;padding:6px;gap:4px}
+#kingNav button{border:1px solid #c9aa6255;background:linear-gradient(#38516388,#162331);color:#ffe2a6;padding:12px 16px}
+#kingZoom{bottom:14px;right:14px;gap:4px;align-items:flex-end}#kingZoom button{padding:6px 11px;font-size:17px}
+#kingMini{width:126px;height:126px;border:2px solid #aa9365;border-radius:10px;cursor:crosshair}
+#kingPop.show{display:grid;place-items:center;inset:0;background:#03101bc9;backdrop-filter:blur(4px)}
+#kingPop .sheet{width:min(750px,96vw);max-height:92dvh;overflow:auto;overflow-wrap:anywhere}
+#kingPop input{font:inherit;border:1px solid #618599;background:#0e1a28;color:white;border-radius:6px;min-width:60px;padding:10px 12px;flex:1}
+#kingPop .choices{grid-template-columns:repeat(4,1fr)}
+#kingPop .row{gap:8px}#kingPop .realmHead p{margin:9px 0}
+#kingStage{height:min(57vh,520px)}
+#kingStage canvas{height:100%!important;width:100%!important;touch-action:none}
+.kingDistrict{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kingDistrict .row,.kingBuilding{padding:10px;display:flex;align-items:center;gap:5px;border:1px solid #b99b6252;border-radius:7px;background:linear-gradient(112deg,#1e3851,#112132)}
+.kingBuilding canvas{width:34%}.kingBuilding button,.kingDistrict .row button{padding:6px 10px;font-size:13px;margin:5px 3px 0 0}
+@media(max-width:760px){
+ #kingTop{left:6px;right:6px;top:6px;flex-wrap:wrap;gap:4px}#kingTop button:first-child{padding:2px 8px;font-size:12px}#kingTop button:last-child{padding:6px 11px}
+ .kingWealth{order:3;flex:0 0 100%;font-size:12px;padding:5px;justify-content:space-around}
+ #kingLeft,#kingOrders{top:118px;gap:4px;max-width:39%}#kingLeft{left:6px}#kingOrders{right:6px}
+ #kingLeft button,#kingOrders button{font-size:11px;padding:5px 7px}#kingLeft small,#kingOrders small{font-size:10px}
+ #kingNav{bottom:7px;left:6px;right:6px;padding:4px;gap:2px}#kingNav button{padding:10px 1px;font-size:12px;flex:1}
+ #kingZoom{bottom:64px;right:6px}#kingMini{width:75px;height:75px}#kingZoom button{font-size:14px;padding:6px 9px}
+ .kingDistrict{grid-template-columns:1fr}.kingBuilding canvas{max-width:91px}
+ #kingPop .sheet{padding:14px}#kingPop .choices button{font-size:11px;white-space:normal}#kingPop h2{font-size:19px}
+ .playModes button{min-width:100%;font-size:13px}
+}
 </style></head>
 <body>
 <canvas id="field"></canvas>
@@ -127,4 +165,4 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.title{font-family:var(--serif);font-weight:900}h2{
 <div id="pin"></div></div>
 <div id="modal"><div class="sku">✦　沉 钟 纪 元　·　正在展开地图　✦</div></div><div id="tip" style="opacity:0"></div>
 
-<script src="./game-1b6f14865954.js"></script></body></html>
+<script src="./game-abb7c77f1560.js"></script></body></html>

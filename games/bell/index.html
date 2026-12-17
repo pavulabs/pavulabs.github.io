@@ -99,15 +99,32 @@ h1,h2,h3,p{margin:0}h1,h2,h3,.title{font-family:var(--serif);font-weight:900}h2{
 @media(max-width:720px),(max-height:520px) and (max-width:965px){#mission{top:60px;gap:4px}#realm{font-size:12px;padding:5px 9px}#realm small,#task small{font-size:10px}.tabs{gap:4px}.tabs button{font-size:12px;padding:8px 3px}.tree{gap:5px}.tree button{font-size:11px;height:135px;padding:3px}.tree button b{font-size:14px}.tree em{font-size:11px}.realmHead{padding:10px}.realmHead p{font-size:11px}.realmHead h2{font-size:22px}}
 .tree button b{font-family:system-ui,'PingFang SC',sans-serif}
 @media(max-width:420px){.tabs button{font-size:11px}.sheet:has(.realmHead){padding:12px}.tree button{height:116px}.tree{margin:8px 0}.realmHead h2{font-size:18px}.realmHead{padding:9px}.tree button b{font-size:13px}.tree em{font-size:10px}}
+#recon{padding:8px 12px;text-align:left;color:#affff5;border-color:#67bcbc;background:linear-gradient(125deg,#133a43,#0c1d2e)}
+.citySheet{width:min(1060px,96vw)}.citySheet header button,.districts button{padding:7px 11px;margin:2px}
+.purse{padding:8px 0;display:flex;justify-content:center;gap:18px;border-block:1px solid #8c7a534f;margin:8px 0}
+.districts{display:grid;grid-template-columns:2fr 1fr;gap:16px}.districts aside{padding:16px;align-self:center}.districts aside h3{font-size:24px;color:#ffdf9d;margin:9px 0}
+.districts aside p{margin:12px 0;color:#bad5e0}.upgrade{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#070e1b78;border:1px solid #e7cd9836;padding:10px;border-radius:6px}
+.avenue{position:relative;height:min(62vh,550px);min-height:395px;border-radius:9px;overflow:hidden;background:radial-gradient(ellipse at 50% 51%,#bfaa669e 4%,#284c4099 64%,#0b1f34ce 92%),var(--landscape) center bottom/cover;border:1px solid #8f7958}
+.avenue:before{content:'';position:absolute;inset:15% 19%;border:5px double #e5c47e88;border-radius:48%;background:linear-gradient(33deg,transparent 48%,#e7cc9277 49%,#e7cc9277 51%,transparent 52%),linear-gradient(-33deg,transparent 48%,#e7cc9277 49%,#e7cc9277 51%,transparent 52%),linear-gradient(90deg,transparent 48%,#e7cc9277 49%,#e7cc9277 51%,transparent 52%)}
+.avenue .plot{position:absolute;transform:translate(-50%,-57%);width:26%;max-width:155px;background:none;padding:0;margin:0;border:none;box-shadow:none;display:flex;flex-direction:column;align-items:center}.plot canvas{width:100%;filter:drop-shadow(0 7px 4px #152133aa)}.plot span{margin-top:-13%;z-index:1;font-size:13px;padding:4px 9px;background:#102233ed;border:1px solid #d8bf87aa;border-radius:5px}.plot.selected span{color:#26190e;background:#ffda85}.plot.selected canvas{filter:drop-shadow(0 0 10px #ffdb68)}
+.compass{margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px;padding:14px}
+.altarGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:12px}.summonCard{padding:12px;border:1px solid #71809266;border-top:2px solid var(--tint);background:linear-gradient(145deg,#2c4052,#0a1523);border-radius:7px;display:flex;flex-direction:column;gap:8px}
+.summonCard button:first-child{padding:0;background:none;display:flex;align-items:center;gap:10px;text-align:left;border:none;box-shadow:none}.summonCard b,.summonCard small{display:block}.summonCard b{font:700 20px var(--serif);color:var(--tint)}.summonCard h3{font-size:15px;color:#f3d391}.summonCard p{font-size:13px;flex:1;color:#c0d5e2}
+@media(max-width:760px){.districts{display:block}.districts aside{padding:8px}.districts aside h3{font-size:18px;margin:2px}.districts aside p{margin:5px 0;font-size:12px}.citySheet{padding:10px}.citySheet header{margin-bottom:3px}.citySheet header h2{font-size:19px}.avenue{height:43dvh;min-height:300px}.plot span{font-size:10px;padding:3px 5px}.purse{gap:6px;font-size:12px}.altarGrid{grid-template-columns:1fr 1fr;gap:4px}.summonCard{padding:7px}.summonCard small{font-size:10px}.summonCard .portrait{width:39px;height:43px}.summonCard button{font-size:12px}.summonCard b{font-size:16px}#recon{font-size:11px;padding:5px 8px}}
+#baggage{padding:7px 10px;color:#ffe1ac;text-align:left;font-size:13px}.choices{grid-template-columns:repeat(4,minmax(0,1fr))}#wealth{flex-basis:620px}.purse{flex-wrap:wrap}.profile .troop{padding:1px 0}.profile .troop .piece{width:30px;height:30px}
+@media(max-width:760px){#baggage{font-size:11px;padding:4px 8px}#wealth{min-width:0;flex:1}#wealth b{font-size:10px}#wealth>div{min-width:0;padding:1px}#wealth .resicon{width:15px;height:15px}.choices{grid-template-columns:repeat(2,minmax(0,1fr))}.choices .piece{width:38px;height:38px;float:left}.purse{font-size:11px}.profile .troop .piece{width:24px;height:24px}}
+.avenue .plot{width:21.5%;max-width:137px}.plot span{white-space:nowrap}
+@media(max-width:760px){.plot span{font-size:clamp(8px,2.45vw,11px);padding:3px 4px}.avenue .plot{width:22%}}
+#front{width:100%;display:block;border-radius:9px;margin:10px 0;cursor:crosshair;touch-action:manipulation}#notice{color:#f2d491;margin:10px 0}#talk{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;color:#afe2f9}#phrase{min-width:0;flex:1;padding:9px;background:#091528;color:white;border:1px solid #678ca1;border-radius:5px}
 </style></head>
 <body>
 <canvas id="field"></canvas>
 <div id="hud" hidden>
 <div id="head"><button id="lord" class="panel" data-a="city"></button><div id="wealth" class="panel"></div><div id="time" class="panel"><button data-a="pause" id="pause">Ⅱ</button><button data-a="speed" id="speed">1×</button><button data-a="help">?</button></div></div>
-<div id="mission"><div class="panel" id="task" data-a="task"></div><button id="realm" class="panel" data-a="realm:0"></button></div><div id="orders"></div>
+<div id="mission"><div class="panel" id="task" data-a="task"></div><button id="realm" class="panel" data-a="realm:0"></button><button data-a="explore" id="recon"></button><button data-a="bag" id="baggage">家园与盟约</button></div><div id="orders"></div>
 <div class="panel" id="nav"></div><div id="atlas" class="panel"><canvas id="mini" width="260" height="260"></canvas><small id="pos" data-a="atlas"></small></div>
 <div id="zctl"><button data-a="home" title="回到主城">⌂</button><button data-a="in">＋</button><button data-a="out">−</button></div>
 <div id="pin"></div></div>
 <div id="modal"><div class="sku">✦　沉 钟 纪 元　·　正在展开地图　✦</div></div><div id="tip" style="opacity:0"></div>
 
-<script src="./game-f09c0ed95e16.js"></script></body></html>
+<script src="./game-1b6f14865954.js"></script></body></html>

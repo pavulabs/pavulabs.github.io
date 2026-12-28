@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Configure your client for gingy.pavu.org, Pavu Labs’ free Stratum 2 NTPv4 and NTS time server in Silicon Valley. Standard UTC with no leap smearing." />
+    <title>Public NTP &amp; NTS time server — Pavu Labs</title>
+    <link rel="canonical" href="https://pavu.org/ntp/" />
+    <link rel="icon" type="image/png" href="../assets/pavu-brush-favicon.png" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="ntp.css" />
+    <script defer src="ntp.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <svg class="symbols" aria-hidden="true" width="0" height="0">
+      <symbol id="copy-icon" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="12" height="13" rx="2.5"/>
+        <path d="M15 5V4.5A1.5 1.5 0 0 0 13.5 3H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/>
+      </symbol>
+      <symbol id="clock-icon" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.8 2.2"/>
+      </symbol>
+      <symbol id="external-icon" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13"/>
+      </symbol>
+    </svg>
+    <header class="site-header">
+      <a class="brand" href="../" aria-label="Pavu home">
+        <img src="../assets/pavu-brush-icon.png" alt="" width="40" height="40" />
+        <span>Pavu</span>
+      </a>
+      <nav id="primary-navigation" aria-label="Primary navigation">
+        <a href="#overview">Overview</a>
+        <a href="#configure">Configure</a>
+        <a href="#upstreams">Upstreams</a>
+        <a href="#policy">Access policy</a>
+        <a href="#operator">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="menu-button" type="button" aria-label="Open navigation" aria-controls="primary-navigation" aria-expanded="false" hidden><span></span><span></span><span></span></button>
+        <button class="button button-small" type="button" data-copy="hostname" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>
+          <span>Copy hostname</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <svg class="icon" aria-hidden="true"><use href="#clock-icon"/></svg>
+            Public Time Service · Silicon Valley, US
+          </div>
+          <h1>Time you can verify.</h1>
+          <p class="hero-lede">
+            Pavu Labs runs <strong id="hostname">gingy.pavu.org</strong>, a free, open-access <span class="nowrap">Stratum 2</span> NTPv4 server
+            with Network Time Security (NTS, RFC 8915).
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#configure">Configure your client <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="text-link" href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">View NTP Pool score <svg class="icon" aria-hidden="true"><use href="#external-icon"/></svg></a>
+          </div>
+          <ul class="trust-list" aria-label="Service features">
+            <li>Stratum 2</li>
+            <li>Standard UTC</li>
+            <li>No leap smearing</li>
+            <li>RFC 8915 NTS (TLS 1.3)</li>
+            <li>Open access</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="spotlight-grid" id="overview" aria-label="Service overview">
+        <article class="spotlight spotlight-product">
+          <div class="spotlight-copy">
+            <p class="spotlight-label">Server overview</p>
+            <h2>gingy.pavu.org</h2>
+          </div>
+          <div class="hero-visual">
+            <div class="signal-console">
+              <div class="console-window-bar">
+                <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>NTS connection</span>
+                <span class="local-badge">IPv4</span>
+              </div>
+              <div class="flow-map" role="group" aria-label="Connection sequence">
+                <div class="flow-node">
+                  <span class="node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
+                  <div><small>Client</small><b>Your device</b></div>
+                </div>
+                <span class="flow-line"></span>
+                <div class="flow-node port-node">
+                  <span class="node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg></span>
+                  <div><small>NTS-KE</small><b>TCP 4460</b><span>TLS 1.3</span></div>
+                </div>
+                <span class="flow-line"></span>
+                <div class="flow-node">
+                  <span class="node-icon"><svg aria-hidden="true"><use href="#clock-icon"/></svg></span>
+                  <div><small>NTP</small><b>UDP 123</b><span>AEAD</span></div>
+                </div>
+                <span class="flow-line"></span>
+                <div class="flow-node net-node">
+                  <span class="node-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M6.5 7h1m-1 10h1"/></svg></span>
+                  <div><small>Server</small><b>gingy.pavu.org</b></div>
+                </div>
+              </div>
+              <div class="evidence-list">
+                <div><span>Hostname</span><b>gingy.pavu.org</b></div>
+                <div><span>IPv4 address</span><b>47.251.28.94 (IPv4 only)</b></div>
+                <div><span>Location</span><b>Silicon Valley, CA, United States</b></div>
+                <div><span>Stratum &amp; scale</span><b>Stratum 2 · Standard UTC (no leap smear)</b></div>
+                <div><span>Daemon &amp; host</span><b>chrony 4.3 · Virtual machine (vm: true)</b></div>
+              </div>
+            </div>
+          </div>
+          <a class="spotlight-link" href="#upstreams">Technical specifications</a>
+        </article>
+        <article class="spotlight spotlight-private">
+          <div class="spotlight-copy">
+            <p class="spotlight-label">Network Time Security</p>
+            <h2><span>Authenticated</span> <span>by default.</span></h2>
+          </div>
+          <div class="privacy-art" aria-hidden="true">
+            <div class="privacy-ring ring-outer"></div>
+            <div class="privacy-ring ring-middle"></div>
+            <div class="privacy-lock">
+              <svg viewBox="0 0 96 96" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M48 8C39 14 28 18 15 20v23c0 22 15 36 33 45 18-9 33-23 33-45V20C68 18 57 14 48 8Z"/>
+                <circle cx="48" cy="45" r="21"/>
+                <path d="M48 28v2m17 15h-2M48 62v-2M31 45h2M39 39l9 6 11-10"/>
+                <circle cx="48" cy="45" r="1.6"/>
+              </svg>
+            </div>
+          </div>
+          <p class="security-note">
+            Our recommended setup uses NTS (RFC 8915). Your client checks our auto-renewed Let’s Encrypt <span class="nowrap">ECDSA P-256</span> certificate over TLS 1.3, then authenticates each NTP response with AEAD.
+          </p>
+          <a class="spotlight-link" href="#configure">See client options</a>
+        </article>
+      </section>
+
+      <section class="section" id="configure">
+        <div class="section-heading">
+          <p class="section-label">CLIENT CONFIGURATION</p>
+          <h2>Configure your client</h2>
+          <p>Choose your client and add the snippet to its configuration file. We recommend chrony with NTS. Plain NTP leaves responses unauthenticated.</p>
+        </div>
+        <div class="config-tabs" role="tablist" aria-label="Client and protocol" hidden></div>
+        <div class="config-panel" id="chrony-nts">
+          <h3>chrony <span>NTS</span></h3>
+          <div class="snippet">
+            <pre><code id="chrony-nts-code">server gingy.pavu.org iburst nts</code></pre>
+          </div>
+        </div>
+        <div class="config-panel" id="chrony-ntp">
+          <h3>chrony <span>NTP</span></h3>
+          <div class="snippet">
+            <pre><code id="chrony-ntp-code">server gingy.pavu.org iburst</code></pre>
+          </div>
+        </div>
+        <div class="config-panel" id="ntpd-rs">
+          <h3>ntpd-rs <span>NTS</span></h3>
+          <div class="snippet">
+            <pre><code id="ntpd-rs-code">[[source]]
+mode = "nts"
+address = "gingy.pavu.org"</code></pre>
+          </div>
+        </div>
+        <div class="config-panel" id="timesyncd">
+          <h3>systemd-timesyncd <span>NTP</span></h3>
+          <div class="snippet">
+            <pre><code id="timesyncd-code">[Time]
+NTP=gingy.pavu.org</code></pre>
+          </div>
+        </div>
+
+        <div class="verify">
+          <h3>Verify from your terminal</h3>
+          <div class="snippet">
+            <p>Measure the time offset without changing your clock</p>
+            <pre><code id="offset">chronyd -Q 'server gingy.pavu.org iburst nts'</code></pre>
+          </div>
+          <div class="snippet">
+            <p>Inspect the TLS handshake and certificate</p>
+            <pre><code id="handshake">openssl s_client <span class="nowrap">-connect</span> gingy.pavu.org:4460 <span class="nowrap">-alpn</span> ntske/1 <span class="nowrap">-servername</span> gingy.pavu.org &lt;/dev/null</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="upstreams">
+        <div class="section-heading">
+          <p class="section-label">SERVER DETAILS</p>
+          <h2>Technical specifications</h2>
+        </div>
+        <dl class="specs">
+          <div><dt>Hostname</dt><dd>gingy.pavu.org</dd></div>
+          <div><dt>IPv4 address</dt><dd>47.251.28.94</dd></div>
+          <div><dt>Protocols &amp; ports</dt><dd>NTPv4 on UDP 123 · NTS-KE on TCP 4460</dd></div>
+          <div><dt>Stratum</dt><dd>Stratum 2</dd></div>
+          <div><dt>Time scale</dt><dd>Standard UTC via <code>right/UTC</code> · No leap smearing</dd></div>
+          <div><dt>Host</dt><dd>Virtual machine running chrony 4.3</dd></div>
+          <div><dt>TLS &amp; certificate</dt><dd>TLS 1.3 · <span class="nowrap">ECDSA P-256</span> via Let’s Encrypt</dd></div>
+          <div><dt>NTP Pool zones</dt><dd>US · North America</dd></div>
+        </dl>
+        <div class="upstream-heading">
+          <h3>Upstream time sources</h3>
+          <p>Seven independent Stratum 1 and 2 sources across the western US, operated by six organizations. All follow standard UTC without leap smearing.</p>
+        </div>
+        <ul class="sources">
+          <li><code>clock.fmt.he.net</code><span>Hurricane Electric</span><span>Fremont, CA</span><span>Stratum 1</span></li>
+          <li><code>ntp1.berkeley.edu</code><span>UC Berkeley</span><span>Berkeley, CA</span><span>Stratum 1</span></li>
+          <li><code>tock.ucla.edu</code><span>UCLA</span><span>Los Angeles, CA</span><span>Stratum 1</span></li>
+          <li><code>ntp.ucsd.edu</code><span>UC San Diego</span><span>San Diego, CA</span><span>Stratum 1/2</span></li>
+          <li><code>oregon.time.system76.com</code><span>System76</span><span>Oregon</span><span>Stratum 2 · NTS</span></li>
+          <li><code>time-b-b.nist.gov</code><span>NIST</span><span>Boulder, CO</span><span>Stratum 1</span></li>
+          <li><code>time-a-wwv.nist.gov</code><span>NIST</span><span>Fort Collins, CO</span><span>Stratum 1</span></li>
+        </ul>
+      </section>
+
+      <section class="privacy-section" id="policy">
+        <div class="section">
+          <div class="section-heading">
+            <p class="section-label">ACCESS POLICY</p>
+            <h2>Using the public service</h2>
+          </div>
+          <div class="boundary-grid">
+            <article class="boundary-card collect">
+              <h3 class="boundary-label">Recommended use</h3>
+              <ul>
+                <li>Prefer NTS (RFC 8915) when your client supports it.</li>
+                <li>Configure two or three other independent NTP or NTS servers alongside this one.</li>
+                <li>Poll every 64 seconds or longer (<code>minpoll 6</code>). You can use <code>iburst</code> at startup.</li>
+                <li>Use the hostname <code>gingy.pavu.org</code> so your client can follow any IP address changes.</li>
+              </ul>
+            </article>
+            <article class="boundary-card never">
+              <h3 class="boundary-label">Service boundaries</h3>
+              <ul>
+                <li>This best-effort service has no SLA or uptime guarantee.</li>
+                <li>The server automatically rate-limits excessive polling and packet bursts.</li>
+                <li>IPv6 is currently unavailable.</li>
+                <li>Never rely on this server as the sole time source for a safety-critical system.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section" id="operator" aria-labelledby="operator-heading">
+        <div class="section-heading">
+          <p class="section-label">OPERATOR &amp; CONTACT</p>
+          <h2 id="operator-heading">Operated by Pavu Labs</h2>
+          <p>Check the server’s NTP Pool score and recent measurements, or get in touch if you notice a problem.</p>
+          <a class="open-source-link" href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">NTP Pool score <svg class="icon" aria-hidden="true"><use href="#external-icon"/></svg></a>
+        </div>
+        <div class="contact-card">
+          <h3>Questions or feedback?</h3>
+          <a class="contact-address" href="https://groups.google.com/g/pavu-interest" rel="noreferrer"><img src="../assets/google-groups.png" alt="" width="24" height="24" loading="lazy" /><span>Pavu Labs Google Group</span></a>
+          <a class="contact-address" href="https://github.com/pavulabs" rel="noreferrer">Pavu Labs on GitHub <svg class="icon" aria-hidden="true"><use href="#external-icon"/></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="brand footer-brand">
+        <img src="../assets/pavu-brush-icon.png" alt="" width="34" height="34" />
+        <span>Pavu Labs</span>
+      </div>
+      <p>Public Time Service</p>
+      <nav class="footer-links" aria-label="Resources">
+        <a href="../">pavu.org</a>
+        <a href="../product-license.html">Licenses</a>
+        <a href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">NTP Pool</a>
+      </nav>
+      <p>© <span id="year"></span> Pavu Labs</p>
+    </footer>
+    <template id="copy-button">
+      <button class="button copy-button" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>
+        <span>Copy</span>
+      </button>
+    </template>
+    <div class="sr-only" role="status"></div>
+  </body>
+</html>

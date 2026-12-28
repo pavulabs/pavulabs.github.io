@@ -30,14 +30,19 @@ for (const file of requiredFiles) {
   await access(file);
 }
 
-// This single-page site intentionally has one sitemap entry. Validate its
-// complete XML shape, not just the presence of a canonical URL somewhere in it.
+// Validate the exact sitemap entries and XML shape so only intentional
+// public pages are listed.
+const expectedSitemapUrls = [canonicalUrl, `${canonicalUrl}ntp/`];
 const sitemap = await readFile("sitemap.xml", "utf8");
-const sitemapMatch = sitemap.match(
-  /^\s*<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\s*<url>\s*<loc>([^<]+)<\/loc>\s*<\/url>\s*<\/urlset>\s*$/,
-);
-if (!sitemapMatch || sitemapMatch[1] !== canonicalUrl) {
-  throw new Error("Expected a valid single-page sitemap matching the canonical URL.");
+const sitemapShape =
+  /^\s*<\?xml version="1\.0" encoding="UTF-8"\?>\s*<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">(\s*<url>\s*<loc>[^<]+<\/loc>\s*<\/url>)+\s*<\/urlset>\s*$/;
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+if (
+  !sitemapShape.test(sitemap) ||
+  sitemapUrls.length !== expectedSitemapUrls.length ||
+  sitemapUrls.some((url, index) => url !== expectedSitemapUrls[index])
+) {
+  throw new Error("Expected sitemap.xml to match the canonical public URLs.");
 }
 
 // Keep the policy deliberately small: one wildcard group allowing all paths,

@@ -52,7 +52,11 @@
             <dt>Access</dt>
             <dd>Free, public, best-effort</dd>
             <dt>Pools</dt>
-            <dd><a href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">NTP Pool (US / North America)</a> · <a href="https://sectime.org/" rel="noreferrer">sectime.org NTS Pool</a></dd>
+            <dd>
+              <a href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">NTP Pool (US / North America)</a>
+              <a id="pool-inline-badge" class="badge badge-link" href="#quality" hidden></a>
+              · <a href="https://sectime.org/" rel="noreferrer">sectime.org NTS Pool</a>
+            </dd>
           </dl>
         </div>
       </section>
@@ -114,6 +118,75 @@ NTP=gingy.pavu.org</code></pre>
               <button class="copy-btn" type="button" data-copy="cmd-openssl">Copy</button>
             </div>
             <pre><code id="cmd-openssl">openssl s_client -connect gingy.pavu.org:4460 -alpn ntske/1 -servername gingy.pavu.org &lt;/dev/null</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="quality" aria-labelledby="quality-heading">
+        <div class="section-head">
+          <h2 id="quality-heading">Live NTP Pool quality</h2>
+          <a class="ext-link" href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">ntppool.org report ↗</a>
+        </div>
+        <p>
+          Independent measurements from the global
+          <a href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">NTP Pool</a>
+          monitoring system for <code>47.251.28.94</code>. Scores range from <code>-100</code> to <code>20</code>; servers at or above <code>10</code> actively serve pool traffic.
+        </p>
+
+        <div id="pool-status" class="quality-card" data-state="loading">
+          <p id="pool-message" class="quality-message">
+            Loading live measurements from <a href="https://www.ntppool.org/scores/47.251.28.94" rel="noreferrer">ntppool.org</a>…
+          </p>
+
+          <div id="pool-content" hidden>
+            <div class="metric-grid" role="list">
+              <div class="metric-cell" role="listitem">
+                <span class="metric-label">Pool score</span>
+                <strong id="metric-score" class="metric-value">—</strong>
+                <span id="metric-score-sub" class="metric-sub">of 20 max</span>
+              </div>
+              <div class="metric-cell" role="listitem">
+                <span class="metric-label">Median |offset|</span>
+                <strong id="metric-offset" class="metric-value">—</strong>
+                <span class="metric-sub">active monitors</span>
+              </div>
+              <div class="metric-cell" role="listitem">
+                <span class="metric-label">Active monitors</span>
+                <strong id="metric-monitors" class="metric-value">—</strong>
+                <span id="metric-rtt-sub" class="metric-sub">median RTT</span>
+              </div>
+              <div class="metric-cell" role="listitem">
+                <span class="metric-label">Reachability</span>
+                <strong id="metric-reach" class="metric-value">—</strong>
+                <span id="metric-reach-sub" class="metric-sub">recent checks</span>
+              </div>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-head">
+                <span id="chart-title">Score history</span>
+                <span id="chart-meta" class="chart-meta"></span>
+              </div>
+              <div id="score-chart" class="score-chart" role="img" aria-label="NTP Pool score history chart"></div>
+            </div>
+
+            <div class="monitors-wrap">
+              <h3 class="monitors-title">Active monitors</h3>
+              <div class="table-scroll">
+                <table class="monitors-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Monitor</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Avg RTT</th>
+                      <th scope="col">Last offset</th>
+                      <th scope="col">Checked</th>
+                    </tr>
+                  </thead>
+                  <tbody id="monitors-body"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </section>
